@@ -142,6 +142,10 @@ export class StandardGame extends Game {
 					return this.processArtistGuess(guess, user) ? AcceptedAnswer.Artist : null;
 				}
 
+				if (this.round.primaryArtistGuessers.length) {
+					return this.processSongGuess(guess, user) ? AcceptedAnswer.Song : null;
+				}
+
 				// If neither is already guessed, guess both.
 				break;
 			}
