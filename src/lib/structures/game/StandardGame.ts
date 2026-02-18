@@ -46,7 +46,9 @@ export class StandardGame extends Game {
 		let embedFooter = `${tracksPlayed}/${playlistLength}`;
 		let embedDescription = everybodyPassed ? 'Everybody passed! 🏃‍♂️' : 'Nobody got it! 🙁';
 
-		if (!everybodyPassed) {
+		if (everybodyPassed) {
+			this.streaks.clear();
+		} else {
 			const { songGuessers, primaryArtistGuessers } = this.round;
 
 			// Ensure players are only in here once.
@@ -80,6 +82,7 @@ export class StandardGame extends Game {
 
 				embedDescription = `${doubleGuesser ? guessers[0] : guessers.join(' and ')} guessed it!`;
 			} else {
+				this.streaks.clear();
 				const guessedThisRound = this.guessedThisRound();
 				if (guessedThisRound) {
 					embedDescription = `Only the ${guessedThisRound} was guessed! 🙁`;
