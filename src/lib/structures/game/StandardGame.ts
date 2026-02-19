@@ -11,6 +11,10 @@ export class StandardGame extends Game {
 
 	public async guess(message: Message) {
 		const guess = cleanName(message.content);
+		if (!guess) {
+			return;
+		}
+
 		const guessedBefore = this.guessedThisRound();
 		const guessedNow = this.processGuess(guess, message.author.id);
 
