@@ -168,7 +168,8 @@ export abstract class Game {
 				const isWinner = player.id === leader?.id;
 				const multiplier = isWinner ? 1500 : 1000;
 
-				const points = Math.round((songsGuessedCorrectly / player.songsListenedTo) * (timePlayed / Time.Minute) * multiplier);
+				const accuracy = player.songsListenedTo ? songsGuessedCorrectly / player.songsListenedTo : 0;
+				const points = Math.round(accuracy * (timePlayed / Time.Minute) * multiplier);
 
 				const existingMember = existingMembers.find(({ userId }) => userId === player.id);
 				const member = existingMember ?? container.db.members.create({ userId: player.id, guildId: this.guild.id });
