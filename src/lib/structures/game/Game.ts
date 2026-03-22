@@ -165,7 +165,7 @@ export abstract class Game {
 					timePlayed += Date.now() - player.lastGameEntryTime;
 				}
 
-				const isWinner = player.id === leader?.id;
+				const isWinner = player.id === leaderId;
 				const multiplier = isWinner ? 1500 : 1000;
 
 				const accuracy = player.songsListenedTo ? songsGuessedCorrectly / player.songsListenedTo : 0;
