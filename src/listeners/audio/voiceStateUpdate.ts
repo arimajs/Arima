@@ -43,9 +43,9 @@ export class VoiceStateUpdateListener extends Listener<typeof Events.VoiceStateU
 			return;
 		}
 
-		// If the new channel is nonexistent, the user left the voice channel. If it's the bot that left, a different
+		// If the user disconnected or moved to another channel, they left the game. If it's the bot that left, a different
 		// course of behavior should be taken.
-		if (!newState.channelId && member.id !== this.client.user!.id) {
+		if (newState.channelId !== game.voiceChannel.id && member.id !== this.client.user!.id) {
 			if (member.id === game.host.id) {
 				// If the user who left was the host, end the game, as the host is the only one who can use the leave
 				// command. This behavior might be changed in the future.
@@ -67,7 +67,7 @@ export class VoiceStateUpdateListener extends Listener<typeof Events.VoiceStateU
 
 		// If the bot is playing to nobody... stop.
 		const isAlone = !game.voiceChannel.members.some((member) => !member.user.bot);
-		const wasDisconnected = !newState.channelId;
+		const wasDisconnected = newState.channelId !== game.voiceChannel.id;
 
 		if (isAlone || wasDisconnected) {
 			await game.end(GameEndReason.Other);
