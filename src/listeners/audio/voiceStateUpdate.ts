@@ -16,7 +16,7 @@ export class VoiceStateUpdateListener extends Listener<typeof Events.VoiceStateU
 		const member = oldState.member || newState.member;
 
 		// I don't think this should ever happen, but just in case.
-		if (!member) {
+		if (!member || (member.user.bot && member.id !== this.client.user!.id)) {
 			return;
 		}
 
