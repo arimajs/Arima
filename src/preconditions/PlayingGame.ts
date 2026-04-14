@@ -16,7 +16,7 @@ export class PlayingGamePrecondition extends Precondition {
 			return this.error({ message: "There's already a game being played" });
 		}
 
-		if (shouldBePlaying && !game?.players.has(interaction.user.id)) {
+		if (shouldBePlaying && !game?.players.get(interaction.user.id)?.lastGameEntryTime) {
 			return this.error({ message: "You aren't playing a game" });
 		}
 
