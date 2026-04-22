@@ -13,7 +13,7 @@ export class NonPrefixedMessageListener extends Listener<typeof Events.NonPrefix
 		}
 
 		const game = this.container.games.get(message.guild.id);
-		if (game?.textChannel.id !== message.channel.id) {
+		if (game?.textChannel.id !== message.channel.id || !game.players.get(message.author.id)?.lastGameEntryTime) {
 			return;
 		}
 
