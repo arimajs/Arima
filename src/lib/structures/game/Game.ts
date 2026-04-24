@@ -80,6 +80,12 @@ export abstract class Game {
 		this.players = new Collection(players);
 	}
 
+	public get passVotes() {
+		const active = this.players.filter((player) => player.lastGameEntryTime !== undefined);
+		const passed = active.filter((player) => this.round.passedPlayers.has(player.id));
+		return { passed: passed.size, total: active.size };
+	}
+
 	public async start(interaction: CommandInteraction) {
 		let answerTypeString = '';
 		if ([AcceptedAnswer.Song, AcceptedAnswer.Artist].includes(this.acceptedAnswer)) {

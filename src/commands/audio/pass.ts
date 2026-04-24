@@ -27,9 +27,10 @@ export class PassCommand extends ArimaCommand {
 
 		let embedDescription = `${userMention(interaction.user.id)} has passed! 🏃‍♂️`;
 
-		const everyonePassed = passedPlayers.size === game.players.size;
+		const { passed, total } = game.passVotes;
+		const everyonePassed = passed === total;
 		if (!everyonePassed) {
-			const remaining = inlineCode(`${passedPlayers.size}/${game.players.size}`);
+			const remaining = inlineCode(`${passed}/${total}`);
 			embedDescription += `\n${italic(`💡If everyone passes, the song will skip (${remaining}`)}`;
 		}
 

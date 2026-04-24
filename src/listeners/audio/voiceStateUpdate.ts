@@ -60,6 +60,10 @@ export class VoiceStateUpdateListener extends Listener<typeof Events.VoiceStateU
 
 				// Making the entry time undefined will mark that the player is no longer in the voice channel.
 				player.lastGameEntryTime = undefined;
+				const { passed, total } = game.passVotes;
+				if (passed === total) {
+					await game.queue.player.stop();
+				}
 			}
 
 			return;

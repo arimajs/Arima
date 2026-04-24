@@ -44,7 +44,8 @@ export class StandardGame extends Game {
 	}
 
 	public async onTrackEnd() {
-		const everybodyPassed = this.round.passedPlayers.size === this.players.size;
+		const { passed, total } = this.passVotes;
+		const everybodyPassed = passed === total;
 
 		const { tracksPlayed, playlistLength, nowPlaying } = this.queue;
 		let embedFooter = `${tracksPlayed}/${playlistLength}`;
