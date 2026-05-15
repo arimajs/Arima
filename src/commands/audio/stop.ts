@@ -7,7 +7,7 @@ import { ApplyOptions } from '@sapphire/decorators';
 @ApplyOptions<ArimaCommand.Options>({
 	description: 'Stop an ongoing game!',
 	runIn: [CommandOptionsRunTypeEnum.GuildText],
-	preconditions: [{ name: 'PlayingGame', context: { shouldBePlaying: true } }],
+	preconditions: [{ name: 'PlayingGame', context: { shouldBePlaying: true, shouldBeHost: true } }],
 	requiredClientPermissions: PermissionFlagsBits.EmbedLinks,
 	chatInputCommand: {
 		register: true,
