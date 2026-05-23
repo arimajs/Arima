@@ -31,7 +31,7 @@ export class PassCommand extends ArimaCommand {
 		const everyonePassed = passed === total;
 		if (!everyonePassed) {
 			const remaining = inlineCode(`${passed}/${total}`);
-			embedDescription += `\n${italic(`💡If everyone passes, the song will skip (${remaining}`)}`;
+			embedDescription += `\n${italic(`💡If everyone passes, the song will skip (${remaining})`)}`;
 		}
 
 		const embed = createEmbed(embedDescription);
