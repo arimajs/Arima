@@ -143,7 +143,7 @@ export const cleanSongName = (songName: string, artistNames: string[]) => {
  */
 export const cleanArtistName = (artistName: string) => {
 	const normalized = convertToNormalized(artistName);
-	const artistWithoutSuffix = normalized.replace(/\s*\(.*|\s*- .*|VEVO$/, '');
+	const artistWithoutSuffix = normalized.replace(/\s*\(.*|\s*- .*|vevo$/, '');
 	return convertToAlphaNumeric(artistWithoutSuffix);
 };
 
