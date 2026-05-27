@@ -108,6 +108,10 @@ export const resolveThumbnail = (info: TrackInfo) => {
  * Get the biggest image in an array.
  */
 export const getBiggestImage = (images: SpotifyPlaylist['coverArt']['sources']) => {
+	if (!images.length) {
+		return undefined;
+	}
+
 	// Array#reduce is actually more performant than #sort in this situation.
 	// eslint-disable-next-line unicorn/no-array-reduce
 	return images.reduce((a, b) => (a.width > b.width ? a : b)).url;
