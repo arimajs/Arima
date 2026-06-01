@@ -2,7 +2,7 @@
 
 ![Arima Header](https://i.imgur.com/oVWMSKd.jpg)
 
-![GitHub Workflow Status](https://img.shields.io/github/workflow/status/arimajs/arima/Continuous%20Integration)
+[![Continuous Integration](https://github.com/arimajs/Arima/actions/workflows/ci.yml/badge.svg)](https://github.com/arimajs/Arima/actions/workflows/ci.yml)
 ![Repo Size](https://img.shields.io/github/repo-size/arimajs/Arima)
 ![License](https://img.shields.io/github/license/arimajs/Arima)
 [![Discord Server](https://img.shields.io/badge/support-server-success?logo=discord)](https://discord.gg/qMsVeFpxWX)
@@ -12,7 +12,19 @@
 > 🎶 A music quiz discord bot designed for lightly competitive fun. Import
 > playlists from a variety of sources or create your own!
 
-We pride ourselves on keeping Arima 100% open source, so please feel free open an issue or submit a pull request! If you'd like contribution ideas, any of the following would be incredibly useful:
+## Local development
+
+You'll need Node.js, Yarn 3.2.1, a Discord bot token, MongoDB and Lavalink.
+
+1. Run `yarn install --immutable` to install dependencies.
+2. Copy `.env.example` to `.env` and fill in the Discord, MongoDB and Lavalink settings.
+3. Run `yarn dev` to build and start the bot in watch mode.
+
+For a one-time build, run `yarn build` followed by `yarn start`.
+
+## Contributing
+
+We pride ourselves on keeping Arima 100% open source, so please feel free to open an issue or submit a pull request! If you'd like contribution ideas, any of the following would be incredibly useful:
 
 - Setting up a system to use Docker in production
 - Adding unit tests
