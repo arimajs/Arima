@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"description": "🎶 A music quiz discord bot designed for lightly competitive fun!",
 	"main": "dist/index.js",
-	"repository": "https://github.com/Lioness100/Arima",
+	"repository": "https://github.com/arimajs/Arima",
 	"author": "Lioness100 <jchickmm2@gmail.com>",
 	"license": "Apache-2.0",
 	"type": "module",
