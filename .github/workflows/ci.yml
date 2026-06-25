@@ -10,7 +10,6 @@ jobs:
   Linting:
     name: Linting
     runs-on: ubuntu-latest
-    if: "!contains(needs.pre_ci.outputs.commit_message, '[skip ci]')"
     steps:
       - name: Checkout Project
         uses: actions/checkout@2541b1294d2704b0964813337f33b291d3f8596b # tag=v3
@@ -27,7 +26,7 @@ jobs:
           path: node_modules
           key: ${{ runner.os }}-16-${{ hashFiles('**/yarn.lock') }}
       - name: Install Dependencies if Cache Miss
-        if: ${{ !steps.cache-restore.outputs.cache-hit }}
+        if: steps.cache-restore.outputs.cache-hit != 'true'
         run: yarn --immutable
       - name: Run ESLint
         run: yarn lint --fix=false
@@ -35,7 +34,6 @@ jobs:
   Building:
     name: Compile source code
     runs-on: ubuntu-latest
-    if: "!contains(needs.pre_ci.outputs.commit_message, '[skip ci]')"
     steps:
       - name: Checkout Project
         uses: actions/checkout@2541b1294d2704b0964813337f33b291d3f8596b # tag=v3
@@ -52,7 +50,7 @@ jobs:
           path: node_modules
           key: ${{ runner.os }}-16.6-${{ hashFiles('**/yarn.lock') }}
       - name: Install Dependencies if Cache Miss
-        if: ${{ !steps.cache-restore.outputs.cache-hit }}
+        if: steps.cache-restore.outputs.cache-hit != 'true'
         run: yarn --immutable
       - name: Build Code
         run: yarn build
