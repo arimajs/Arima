@@ -5,6 +5,10 @@
 	"editor.useTabStops": true,
 	"editor.insertSpaces": false,
 	"editor.detectIndentation": false,
+	"[yaml]": {
+		"editor.tabSize": 2,
+		"editor.insertSpaces": true
+	},
 	"rewrap.autoWrap.enabled": true,
 	"search.exclude": {
 		"**/node_modules": true,
