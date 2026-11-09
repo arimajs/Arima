@@ -13,7 +13,7 @@
 	},
 	"overrides": [
 		{
-			"files": ["**/entities/*.ts"],
+			"files": ["src/lib/database/entities/*.ts"],
 			"rules": {
 				// Mikro-orm requires explicit typing due to the limitations of
 				// decorator metadata emitted
