@@ -37,6 +37,5 @@
   "projectName": "Arima",
   "projectOwner": "arimajs",
   "repoType": "github",
-  "repoHost": "https://github.com",
   "skipCi": true
 }
