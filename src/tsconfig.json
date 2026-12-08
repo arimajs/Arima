@@ -4,7 +4,6 @@
 		"outDir": "../dist",
 		"rootDir": ".",
 		"baseUrl": ".",
-		"noEmit": true,
 		"paths": {
 			"#root/*": ["*"],
 			"#types/*": ["lib/types/*"],

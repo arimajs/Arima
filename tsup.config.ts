@@ -5,6 +5,7 @@ export default defineConfig({
 	dts: false,
 	entry: ['src/**/*.ts', '!src/**/*.d.ts'],
 	format: ['esm'],
+	outDir: 'dist',
 	minify: false,
 	skipNodeModulesBundle: true,
 	sourcemap: true,
