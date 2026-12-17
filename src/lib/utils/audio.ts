@@ -109,7 +109,7 @@ export const resolveThumbnail = (info: TrackInfo) => {
  */
 export const getBiggestImage = (images: SpotifyPlaylist['coverArt']['sources']) => {
 	if (!images.length) {
-		return undefined;
+		return;
 	}
 
 	// Array#reduce is actually more performant than #sort in this situation.

@@ -4,9 +4,14 @@ import { userMention } from '@discordjs/builders';
 
 export class Leaderboard extends Collection<Snowflake, number> {
 	public get leader() {
-		return this.reduce((acc, points, id) => {
-			return !acc || points > acc[1] ? [id, points] as [Snowflake, number] : acc;
-		}, null as [Snowflake, number] | null);
+		let leader: [Snowflake, number] | null = null;
+		for (const [id, points] of this) {
+			if (!leader || points > leader[1]) {
+				leader = [id, points];
+			}
+		}
+
+		return leader;
 	}
 
 	public inc(key: Snowflake, value = 1) {
